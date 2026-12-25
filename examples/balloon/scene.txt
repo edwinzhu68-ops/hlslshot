@@ -1,0 +1,31 @@
+# A turntable: every object turns by 360 degrees while light and camera stay where they are.
+image width=900 height=1000 supersample=2
+clip frames=72 fps=24 loop=1
+include ../../shaders
+
+camera eye=0,4.3,19.5 target=0,3.22,0 fov=24.5 near=8 far=60
+light from=-2.6,7.6,5.2 color=3.1,2.75,2.3
+shadow size=4096 extent=12 center=0,3,0
+post exposure=0.95 bloom=0.35 threshold=1.4 saturation=1.05 vignette=0.3
+
+set SkyColor=0.42,0.52,0.66 GroundColor=0.32,0.28,0.22 ShadowSoftness=0.05
+set LampPosition=0,2.0,0 LampColor=0.55,0.26,0.07->0.75,0.36,0.10->0.5,0.24,0.07->0.7,0.33,0.09->0.55,0.26,0.07 LampRadius=0.35
+
+texture fabric file=envelope.png
+mesh envelope file=envelope.vertices.bin indices=envelope.indices.bin layout=POSITION:3,NORMAL:3,TEXCOORD0:2,COLOR:4
+mesh rig      file=rig.vertices.bin      indices=rig.indices.bin      layout=POSITION:3,NORMAL:3,TEXCOORD0:2,COLOR:4
+mesh meadow   file=meadow.vertices.bin   indices=meadow.indices.bin   layout=POSITION:3,NORMAL:3,TEXCOORD0:2,COLOR:4
+
+shader backdrop file=../backdrop.hlsl cull=none depth=off
+shader floor    file=../shadow_floor.hlsl blend=alpha
+shader surface  file=../../shaders/textured.hlsl
+shader fabric   file=../../shaders/textured.hlsl cull=none
+shader glow     file=../../shaders/glow.hlsl blend=premultiplied cull=none
+
+draw shader=backdrop mesh=quad shadow=0 Top=0.10,0.28,0.42 Bottom=0.62,0.72,0.70 Pool=0.22,0.20,0.14 PoolCenter=0.5,0.42 PoolSize=0.45
+draw shader=floor mesh=plane position=0,-0.35,0 scale=40 ContactRadius=2.15 ContactWidth=0.4 ShadowStrength=0.4 ShadowColor=0.04,0.08,0.10
+draw shader=surface mesh=meadow rotation=0,0,0->0,360,0 Albedo=@white Gloss=0.1 Specular=0.02
+draw shader=surface mesh=rig rotation=0,0,0->0,360,0 Albedo=@white Gloss=0.5
+draw shader=fabric mesh=envelope rotation=0,0,0->0,360,0 Albedo=@fabric Gloss=0.45 Specular=0.05
+draw shader=glow mesh=quad billboard=1 position=0,2.0,0 scale=0.17,0.46,1->0.19,0.52,1->0.16,0.42,1->0.18,0.50,1->0.17,0.46,1 Mask=@white Color=1,0.42,0.09 Intensity=9 Falloff=1.2 FadeDistance=0.02
+draw shader=glow mesh=quad billboard=1 position=0,2.02,0 scale=1.5 Mask=@white Color=1,0.5,0.18 Intensity=0.5 Falloff=2.5 FadeDistance=0.3

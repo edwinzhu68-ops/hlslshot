@@ -1,0 +1,9 @@
+# Bakes the sprite sheet, 8 x 8 pictures of 256 pixels:
+#   hlslshot examples/explosion/bake_fireball.txt -o examples/explosion/fireball.png --sheet 8
+image width=256 height=256 supersample=2 background=transparent
+clip frames=64
+include ../../shaders
+light from=-4,5,4
+post tonemap=none
+shader bake file=fireball.hlsl cull=none depth=off
+draw shader=bake mesh=quad shadow=0

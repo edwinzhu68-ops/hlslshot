@@ -1,0 +1,6 @@
+# Paints envelope.png with a shader:  hlslshot examples/balloon/bake_texture.txt -o examples/balloon/envelope.png
+image width=2048 height=1024 supersample=2
+include ../../shaders
+post tonemap=none
+shader paint file=envelope_texture.hlsl cull=none depth=off
+draw shader=paint mesh=quad shadow=0

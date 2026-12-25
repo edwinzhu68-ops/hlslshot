@@ -1,0 +1,6 @@
+# hlslshot examples/explosion/bake_concrete.txt -o examples/explosion/concrete.png
+image width=1024 height=1024 supersample=2
+include ../../shaders
+post tonemap=none
+shader paint file=surfaces.hlsl ps=PSConcrete cull=none depth=off
+draw shader=paint mesh=quad shadow=0

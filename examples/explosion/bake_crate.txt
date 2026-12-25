@@ -1,0 +1,6 @@
+# hlslshot examples/explosion/bake_crate.txt -o examples/explosion/crate.png
+image width=512 height=512 supersample=4
+include ../../shaders
+post tonemap=none
+shader paint file=surfaces.hlsl ps=PSCrate cull=none depth=off
+draw shader=paint mesh=quad shadow=0

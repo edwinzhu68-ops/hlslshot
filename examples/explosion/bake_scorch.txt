@@ -1,0 +1,6 @@
+# hlslshot examples/explosion/bake_scorch.txt -o examples/explosion/scorch.png
+image width=512 height=512 supersample=2
+include ../../shaders
+post tonemap=none
+shader paint file=surfaces.hlsl ps=PSScorch cull=none depth=off
+draw shader=paint mesh=quad shadow=0
